@@ -1,0 +1,85 @@
+{
+  "name": "silkdown-monorepo",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Typora/Obsidian-style Live Preview Markdown editing for CodeMirror 6.",
+  "homepage": "https://silkdown.dev",
+  "bugs": {
+    "url": "https://github.com/magarcia/silkdown/issues"
+  },
+  "license": "MIT",
+  "author": "Martin Garcia <newluxfero@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/magarcia/silkdown.git"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm --filter @silkdown/example-vite-react dev",
+    "build": "pnpm -r --filter \"./packages/*\" build",
+    "test": "pnpm -r --filter \"./packages/*\" test",
+    "test:coverage": "pnpm -r --filter \"./packages/*\" test:coverage",
+    "test:e2e": "playwright test",
+    "test:e2e:coverage": "rm -rf coverage/e2e && COVERAGE=1 playwright test",
+    "coverage:all": "pnpm test:coverage && pnpm test:e2e:coverage",
+    "test:e2e:install": "playwright install --with-deps chromium",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "oxlint --type-aware --quiet packages examples e2e",
+    "lint:fix": "oxlint --type-aware --fix --quiet packages examples e2e",
+    "format": "oxfmt --write .",
+    "format:check": "oxfmt --check .",
+    "changeset": "changeset",
+    "changeset:version": "changeset version",
+    "changeset:publish": "changeset publish",
+    "size": "size-limit",
+    "verify": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && pnpm build && pnpm size"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.27.0",
+    "@playwright/test": "^1.48.0",
+    "@size-limit/preset-small-lib": "^11.0.0",
+    "@types/node": "^22.0.0",
+    "@typescript/native-preview": "7.0.0-dev.20260504.1",
+    "monocart-coverage-reports": "^2.12.11",
+    "oxfmt": "0.47.0",
+    "oxlint": "~1.62.0",
+    "oxlint-tsgolint": "0.22.1",
+    "size-limit": "^11.0.0",
+    "typescript": "^5.6.0"
+  },
+  "size-limit": [
+    {
+      "name": "@silkdown/core (ESM, gzipped, externals excluded)",
+      "path": "packages/core/dist/index.js",
+      "limit": "30 KB",
+      "ignore": [
+        "@codemirror/state",
+        "@codemirror/view",
+        "@codemirror/language",
+        "@codemirror/lang-markdown",
+        "@codemirror/language-data",
+        "@codemirror/commands",
+        "@lezer/common",
+        "@lezer/highlight",
+        "@lezer/markdown"
+      ]
+    },
+    {
+      "name": "@silkdown/react (ESM, gzipped, externals excluded)",
+      "path": "packages/react/dist/index.js",
+      "limit": "5 KB",
+      "ignore": [
+        "react",
+        "react-dom",
+        "react/jsx-runtime",
+        "@silkdown/core",
+        "@codemirror/state",
+        "@codemirror/view"
+      ]
+    }
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "pnpm@11.0.6"
+}

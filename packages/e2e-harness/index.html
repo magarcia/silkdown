@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Silkdown harness</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+      }
+      body {
+        font-family: system-ui, sans-serif;
+      }
+      #editor {
+        height: 100%;
+        padding: 16px;
+      }
+      .cm-editor {
+        border: 1px solid #ddd;
+        min-height: 200px;
+      }
+    </style>
+  </head>
+  <body>
+    <main id="editor"></main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

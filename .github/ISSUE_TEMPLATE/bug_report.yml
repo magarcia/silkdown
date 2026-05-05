@@ -1,0 +1,95 @@
+name: Bug report
+description: Something is broken or behaves unexpectedly.
+title: "[bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for filing a bug. A minimal reproducible example is the single most useful thing you can attach — ideally a CodeSandbox, StackBlitz, or a tiny repo that boots with `pnpm install && pnpm dev`.
+
+        Before submitting, please check [`docs/gotchas.md`](https://github.com/magarcia/silkdown/blob/main/docs/gotchas.md) — many edge cases have a known answer there.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A clear and concise description of the bug.
+      placeholder: When I type `**bold**` and move the cursor away, the asterisks…
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction
+      description: Minimal steps, code snippet, or link to a reproducible example. Markdown source that triggers the bug is especially helpful.
+      placeholder: |
+        1. Mount `<SilkdownEditor value="…" />`
+        2. Place cursor at column 5 of line 2
+        3. Press ArrowRight
+        4. Observe …
+      render: markdown
+    validations:
+      required: true
+
+  - type: dropdown
+    id: package
+    attributes:
+      label: Package
+      multiple: true
+      options:
+        - "@silkdown/core"
+        - "@silkdown/react"
+        - Other / unsure
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Silkdown version
+      placeholder: 0.1.0
+    validations:
+      required: true
+
+  - type: input
+    id: codemirror-version
+    attributes:
+      label: CodeMirror peer-dep versions
+      description: Output of `pnpm why @codemirror/state` (or equivalent) is ideal.
+      placeholder: "@codemirror/state 6.5.2, @codemirror/view 6.34.1"
+
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      description: OS, browser, framework, bundler.
+      placeholder: macOS 15.2, Chrome 131, React 18.3, Vite 6
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Console output / stack trace
+      render: shell
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Pre-flight
+      options:
+        - label: I searched existing issues and confirmed this is not a duplicate.
+          required: true
+        - label: I checked `docs/gotchas.md` for a known answer.
+          required: true
+        - label: I have only one copy of `@codemirror/state` in my consumer bundle (peer-dep duplication is a common cause of decoration breakage).
+          required: false

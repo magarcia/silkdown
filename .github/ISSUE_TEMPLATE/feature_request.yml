@@ -1,0 +1,64 @@
+name: Feature request
+description: Suggest a new capability or change.
+title: "[feat]: "
+labels: ["enhancement", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Silkdown is intentionally small. The bar for new public API is high — most useful additions are decoration edge cases, widget improvements, or extension points that let you build the feature yourself without forking.
+
+        Before opening, consider whether this fits Silkdown's scope: Typora/Obsidian-style live-preview Markdown editing on CodeMirror 6. Block-editor concepts, rich AST manipulation, and slash menus are explicitly out of scope (use ProseMirror or Lexical for that).
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you trying to solve?
+      description: Describe the user-facing problem, not the proposed solution.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: A sketch of the API or behavior change. Pseudocode is fine.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Workarounds, other libraries, or variations of the proposal.
+
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Where would this live?
+      multiple: true
+      options:
+        - "@silkdown/core (decoration / widget / parser)"
+        - "@silkdown/core (extension point / option)"
+        - "@silkdown/react (component API)"
+        - Documentation
+        - Tooling / build / CI
+        - Other / unsure
+
+  - type: checkboxes
+    id: api-impact
+    attributes:
+      label: Public API impact
+      options:
+        - label: This would change the public API (anything re-exported from `packages/*/src/index.ts`).
+        - label: This is purely additive (new option, new export) and does not break existing usage.
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Pre-flight
+      options:
+        - label: I searched existing issues and discussions.
+          required: true
+        - label: I read the project README and confirmed this fits the project's scope.
+          required: true

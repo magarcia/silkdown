@@ -1,0 +1,73 @@
+{
+  "name": "@silkdown/react",
+  "version": "0.1.0",
+  "description": "React component wrapper for @silkdown/core. Typora/Obsidian-style Live Preview Markdown editing.",
+  "keywords": [
+    "codemirror",
+    "codemirror6",
+    "editor",
+    "live-preview",
+    "markdown",
+    "obsidian",
+    "react",
+    "typora",
+    "wysiwyg"
+  ],
+  "homepage": "https://silkdown.dev/docs/react",
+  "bugs": {
+    "url": "https://github.com/magarcia/silkdown/issues"
+  },
+  "license": "MIT",
+  "author": "Martin Garcia <newluxfero@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/magarcia/silkdown.git",
+    "directory": "packages/react"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite build --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsgo --noEmit"
+  },
+  "devDependencies": {
+    "@codemirror/state": "^6.5.0",
+    "@codemirror/view": "^6.34.0",
+    "@silkdown/core": "workspace:*",
+    "@testing-library/react": "^16.0.0",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.0",
+    "@vitest/coverage-v8": "^4.1.5",
+    "happy-dom": "^15.0.0",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0",
+    "typescript": "^5.6.0",
+    "vite": "^6.0.0",
+    "vite-plugin-dts": "^4.0.0",
+    "vitest": "^4.0.0"
+  },
+  "peerDependencies": {
+    "@codemirror/state": "^6",
+    "@codemirror/view": "^6",
+    "@silkdown/core": "workspace:^",
+    "react": ">=18",
+    "react-dom": ">=18"
+  }
+}

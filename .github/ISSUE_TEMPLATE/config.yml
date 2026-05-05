@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question or discussion
+    url: https://github.com/magarcia/silkdown/discussions
+    about: Ask questions, share ideas, or discuss usage. Issues are for actionable bug reports and feature requests.
+  - name: Security vulnerability
+    url: https://github.com/magarcia/silkdown/security/advisories/new
+    about: Report a security issue privately. Do not open a public issue.

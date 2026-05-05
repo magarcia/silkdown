@@ -1,0 +1,7 @@
+# Codex CLI project configuration.
+#
+# `codex_hooks` is required to enable .codex/hooks.json. Without it, the
+# format-and-lint PostToolUse hook is silently ignored.
+
+[features]
+codex_hooks = true

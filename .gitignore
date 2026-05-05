@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.turbo/
+.cache/
+*.log
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+coverage/
+.nyc_output/
+playwright-report/
+test-results/
+.idea/
+*.tsbuildinfo
