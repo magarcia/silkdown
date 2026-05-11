@@ -38,7 +38,7 @@
     "@changesets/cli": "^2.27.0",
     "@playwright/test": "^1.48.0",
     "@size-limit/preset-small-lib": "^11.0.0",
-    "@types/node": "^22.0.0",
+    "@types/node": "^25.6.2",
     "@typescript/native-preview": "7.0.0-dev.20260504.1",
     "monocart-coverage-reports": "^2.12.11",
     "oxfmt": "0.47.0",
