@@ -36,7 +36,7 @@
   },
   "devDependencies": {
     "@changesets/cli": "^2.27.0",
-    "@playwright/test": "^1.48.0",
+    "@playwright/test": "^1.60.0",
     "@size-limit/preset-small-lib": "^11.0.0",
     "@types/node": "^22.0.0",
     "@typescript/native-preview": "7.0.0-dev.20260504.1",
