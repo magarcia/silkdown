@@ -37,14 +37,14 @@
   "devDependencies": {
     "@changesets/cli": "^2.27.0",
     "@playwright/test": "^1.48.0",
-    "@size-limit/preset-small-lib": "^11.0.0",
+    "@size-limit/preset-small-lib": "^12.1.0",
     "@types/node": "^22.0.0",
     "@typescript/native-preview": "7.0.0-dev.20260504.1",
     "monocart-coverage-reports": "^2.12.11",
     "oxfmt": "0.47.0",
     "oxlint": "~1.62.0",
     "oxlint-tsgolint": "0.22.1",
-    "size-limit": "^11.0.0",
+    "size-limit": "^12.1.0",
     "typescript": "^5.6.0"
   },
   "size-limit": [
