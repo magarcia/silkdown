@@ -47,8 +47,8 @@
     "typecheck": "tsgo --noEmit"
   },
   "devDependencies": {
-    "@codemirror/state": "^6.5.0",
-    "@codemirror/view": "^6.34.0",
+    "@codemirror/state": "^6.7.1",
+    "@codemirror/view": "^6.43.6",
     "@silkdown/core": "workspace:*",
     "@testing-library/react": "^16.0.0",
     "@types/react": "^18.3.0",
