@@ -35,7 +35,7 @@
     "verify": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && pnpm build && pnpm size"
   },
   "devDependencies": {
-    "@changesets/cli": "^2.27.0",
+    "@changesets/cli": "^2.31.1",
     "@playwright/test": "^1.48.0",
     "@size-limit/preset-small-lib": "^11.0.0",
     "@types/node": "^22.0.0",
